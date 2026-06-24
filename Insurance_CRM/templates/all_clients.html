@@ -1,0 +1,138 @@
+{% extends 'navadmin.html' %}
+
+{% block title %}All Clients{% endblock %}
+
+{% block content %}
+
+<style>
+    .client-container {
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    .page-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 30px;
+    }
+
+    .table-card {
+        background: #ffffff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+    }
+
+    .table {
+        margin-bottom: 0;
+    }
+
+    .table thead {
+        background: #0f172a;
+        color: #ffffff;
+    }
+
+    .table th {
+        font-size: 14px;
+        font-weight: 600;
+        padding: 16px;
+        white-space: nowrap;
+    }
+
+    .table td {
+        vertical-align: middle;
+        padding: 14px 16px;
+        font-size: 14px;
+        color: #334155;
+    }
+
+    .table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .badge-custom {
+        background: #0f172a;
+        color: #ffffff;
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .empty-box {
+        background: #ffffff;
+        padding: 60px 30px;
+        border-radius: 18px;
+        text-align: center;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+    }
+
+    @media(max-width: 992px) {
+        .table-responsive {
+            overflow-x: auto;
+        }
+    }
+</style>
+
+<div class="container-fluid client-container">
+
+    <h2 class="page-title">All Clients</h2>
+
+    {% if clients %}
+        <div class="table-card">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Client Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Aadhaar</th>
+                            <th>PAN</th>
+                            <th>Income</th>
+                            <th>Children</th>
+                            <th>Job</th>
+                            <th>Previous Insurance</th>
+                            <th>Campaign</th>
+                            <th>Agent</th>
+                            <th>Created Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for client in clients %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td><strong>{{ client.name }}</strong></td>
+                                <td>{{ client.email }}</td>
+                                <td>{{ client.phone_no }}</td>
+                                <td>{{ client.aadhaar }}</td>
+                                <td>{{ client.pan }}</td>
+                                <td>₹ {{ client.income }}</td>
+                                <td>{{ client.childrens }}</td>
+                                <td>{{ client.job }}</td>
+                                <td>
+                                    <span class="badge-custom">
+                                        {{ client.previous_insurance }}
+                                    </span>
+                                </td>
+                                <td>{{ client.campaign.name }}</td>
+                                <td>{{ client.added_by.first_name }} {{ client.added_by.last_name }}</td>
+                                <td>{{ client.created_at|date:"d M Y" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% else %}
+        <div class="empty-box">
+            <h4>No Clients Found</h4>
+            <p class="text-muted mt-2">Added client details will appear here.</p>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

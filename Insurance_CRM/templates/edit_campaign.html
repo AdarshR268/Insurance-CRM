@@ -1,0 +1,411 @@
+{% extends 'navadmin.html' %}
+
+{% block title %} Edit Campaign {% endblock %}
+
+{% block content %}
+<style>
+    .page-title { 
+        font-size: 34px; 
+        font-weight: 700; 
+        color: #0f172a; 
+        margin-bottom: 35px; 
+    }
+
+    .message-wrapper {
+        position: sticky;
+        top: 90px;
+        z-index: 999;
+        margin-bottom: 20px;
+    }
+
+    .custom-alert { 
+        max-width: 600px;
+        margin: 0 auto 15px auto;
+        border: none; 
+        border-radius: 12px; 
+        padding: 14px 18px; 
+        box-shadow: 0 4px 12px rgba(0,0,0,0.06); 
+        font-size: 15px;
+        text-align: center;
+        font-weight: 500;
+    }
+
+    .form-card { 
+        background: #ffffff; 
+        border-radius: 18px; 
+        box-shadow: 0 6px 20px rgba(0,0,0,0.06); 
+        padding: 30px; 
+    }
+
+    .form-label { 
+        font-size: 15px; 
+        font-weight: 600; 
+        color: #334155; 
+        margin-bottom: 8px; 
+    }
+
+    .custom-input { 
+        border: 1px solid #e2e8f0; 
+        border-radius: 10px; 
+        padding: 10px 14px; 
+        font-size: 15px; 
+        color: #334155; 
+        transition: 0.3s;
+        box-shadow: none;
+        height: 48px;
+    }
+
+    textarea.custom-input {
+        height: auto;
+    }
+
+    .custom-input:focus { 
+        border-color: #0f172a; 
+        box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.05); 
+        outline: none; 
+    }
+
+    select.custom-input {
+        appearance: auto;
+        background-color: #ffffff;
+        cursor: pointer;
+    }
+
+    input[type="file"].custom-input {
+        height: auto;
+        min-height: 48px;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        overflow: hidden;
+        background: #ffffff;
+    }
+
+    input[type="file"].custom-input::-webkit-file-upload-button {
+        background: #0f172a;
+        color: #ffffff;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        margin-right: 12px;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .banner-preview {
+        width: 100%;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 14px;
+    }
+
+    .validation-error {
+        color: #dc2626;
+        font-size: 13px;
+        margin-top: 6px;
+        display: none;
+        font-weight: 500;
+    }
+
+    .validation-success {
+        color: #16a34a;
+        font-size: 13px;
+        margin-top: 6px;
+        display: none;
+        font-weight: 500;
+    }
+
+    .input-error {
+        border-color: #dc2626 !important;
+    }
+
+    .input-success {
+        border-color: #16a34a !important;
+    }
+
+    .action-group { 
+        display: flex; 
+        gap: 12px; 
+        margin-top: 25px; 
+    }
+
+    .save-btn { 
+        background: #0f172a; 
+        color: #ffffff; 
+        border: 1px solid #0f172a; 
+        border-radius: 10px; 
+        padding: 10px 24px; 
+        font-size: 14px; 
+        font-weight: 600; 
+        transition: 0.3s; 
+        text-decoration: none; 
+        flex: 1; 
+        text-align: center; 
+    }
+
+    .save-btn:hover { 
+        background: #334155; 
+        border-color: #334155; 
+    }
+
+    .cancel-btn { 
+        border: 1px solid #dc2626; 
+        color: #dc2626; 
+        background: #ffffff; 
+        border-radius: 10px; 
+        padding: 10px 24px; 
+        font-size: 14px; 
+        font-weight: 600; 
+        transition: 0.3s; 
+        text-decoration: none; 
+        flex: 1; 
+        text-align: center; 
+    }
+
+    .cancel-btn:hover { 
+        background: #dc2626; 
+        color: #ffffff; 
+    }
+
+    @media (max-width: 576px) {
+        .page-title {
+            font-size: 26px; 
+            margin-bottom: 25px;
+        }
+
+        .form-card {
+            padding: 20px; 
+        }
+
+        .action-group {
+            flex-direction: column; 
+            gap: 10px;
+        }
+
+        .save-btn,
+        .cancel-btn {
+            width: 100%; 
+            flex: none; 
+        }
+
+        .banner-preview {
+            height: 110px;
+        }
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    {% if messages %}
+        <div class="message-wrapper">
+            {% for msg in messages %}
+                <div class="alert {% if msg.tags == 'success' %}alert-success{% else %}alert-danger{% endif %} custom-alert">
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <h3 class="text-center page-title">Modify Campaign Details</h3>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="form-card">
+                <form method="POST" enctype="multipart/form-data" id="campaignForm">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Campaign Name</label>
+                        <input type="text" id="campaignName" name="name" class="form-control custom-input" value="{{ campaign.name }}" required>
+                        <div class="validation-error" id="nameError"></div>
+                        <div class="validation-success" id="nameSuccess"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Location / Place</label>
+                        <input type="text" name="place" class="form-control custom-input" value="{{ campaign.place }}" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Date</label>
+                            <input type="date" id="campaignDate" name="date" class="form-control custom-input" value="{{ campaign.date|date:'Y-m-d' }}" required>
+                            <div class="validation-error" id="dateError">Please select today or an upcoming date</div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Time</label>
+                            <input type="time" id="campaignTime" name="time" class="form-control custom-input" value="{{ campaign.time|time:'H:i' }}" required>
+                            <div class="validation-error" id="timeError">Please select an upcoming time</div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Assign Agent</label>
+                        <select name="assigned_agents" class="form-select custom-input" required>
+                            <option value="" disabled>-- Select an Agent --</option>
+                            {% for agent in agents %}
+                                <option value="{{ agent.id }}" {% if agent in campaign.assigned_agents.all %}selected{% endif %}>
+                                    {{ agent.first_name }} {{ agent.last_name }} ({{ agent.username }})
+                                </option>
+                            {% empty %}
+                                <option disabled>No active agents found matching criteria</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Current Campaign Banner</label>
+                        {% if campaign.image %}
+                            <img src="{{ campaign.image.url }}" alt="Preview" class="banner-preview">
+                        {% endif %}
+
+                        <label class="form-label">Campaign Banner Image</label>
+                        <input type="file" name="campaign_image" class="form-control custom-input" accept="image/*">
+                    </div>
+
+                    <div class="action-group">
+                        <button type="submit" class="save-btn">Save Changes</button>
+                        <a href="{% url 'view_campaigns' %}" class="cancel-btn">Cancel Modifications</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const campaignForm = document.getElementById("campaignForm");
+    const campaignName = document.getElementById("campaignName");
+    const campaignDate = document.getElementById("campaignDate");
+    const campaignTime = document.getElementById("campaignTime");
+
+    const nameError = document.getElementById("nameError");
+    const nameSuccess = document.getElementById("nameSuccess");
+    const dateError = document.getElementById("dateError");
+    const timeError = document.getElementById("timeError");
+
+    let isCampaignNameExists = false;
+
+    function showError(input, errorElement, message) {
+        input.classList.add("input-error");
+        input.classList.remove("input-success");
+        errorElement.style.display = "block";
+        errorElement.innerText = message;
+    }
+
+    function clearError(input, errorElement) {
+        input.classList.remove("input-error");
+        errorElement.style.display = "none";
+        errorElement.innerText = "";
+    }
+
+    function showSuccess(input, successElement, message) {
+        input.classList.add("input-success");
+        input.classList.remove("input-error");
+        successElement.style.display = "block";
+        successElement.innerText = message;
+    }
+
+    function clearSuccess(input, successElement) {
+        input.classList.remove("input-success");
+        successElement.style.display = "none";
+        successElement.innerText = "";
+    }
+
+    campaignName.addEventListener("input", function () {
+        const name = campaignName.value.trim();
+
+        clearError(campaignName, nameError);
+        clearSuccess(campaignName, nameSuccess);
+
+        if (name === "") {
+            return;
+        }
+
+        if (name.length < 3) {
+            showError(campaignName, nameError, "Campaign name must contain at least 3 characters");
+            return;
+        }
+
+        fetch(`/check-campaign-name/?name=${encodeURIComponent(name)}&campaign_id={{ campaign.id }}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.exists) {
+                    isCampaignNameExists = true;
+                    showError(campaignName, nameError, "This campaign name already exists");
+                } else {
+                    isCampaignNameExists = false;
+                    showSuccess(campaignName, nameSuccess, "Campaign name is available");
+                }
+            });
+    });
+
+    function validateDateTime() {
+        const selectedDate = campaignDate.value;
+        const selectedTime = campaignTime.value;
+        const now = new Date();
+        const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+
+        let isValid = true;
+
+        if (selectedDate < today) {
+            dateError.style.display = "block";
+            campaignDate.classList.add("input-error");
+            isValid = false;
+        } else {
+            dateError.style.display = "none";
+            campaignDate.classList.remove("input-error");
+        }
+
+        if (selectedDate === today && selectedTime) {
+            const currentHours = String(now.getHours()).padStart(2, '0');
+            const currentMinutes = String(now.getMinutes()).padStart(2, '0');
+            const currentTime = currentHours + ":" + currentMinutes;
+
+            if (selectedTime <= currentTime) {
+                timeError.style.display = "block";
+                campaignTime.classList.add("input-error");
+                isValid = false;
+            } else {
+                timeError.style.display = "none";
+                campaignTime.classList.remove("input-error");
+            }
+        } else {
+            timeError.style.display = "none";
+            campaignTime.classList.remove("input-error");
+        }
+
+        return isValid;
+    }
+
+    campaignDate.addEventListener("input", validateDateTime);
+    campaignTime.addEventListener("input", validateDateTime);
+
+    campaignForm.addEventListener("submit", function(e) {
+        let isValid = true;
+
+        if (!validateDateTime()) {
+            isValid = false;
+        }
+
+        const name = campaignName.value.trim();
+
+        if (name.length < 3) {
+            showError(campaignName, nameError, "Campaign name must contain at least 3 characters");
+            isValid = false;
+        }
+
+        if (isCampaignNameExists) {
+            showError(campaignName, nameError, "This campaign name already exists");
+            isValid = false;
+        }
+
+        if (!isValid) {
+            e.preventDefault();
+        }
+    });
+</script>
+{% endblock %}

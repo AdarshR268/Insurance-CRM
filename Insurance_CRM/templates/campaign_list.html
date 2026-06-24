@@ -1,0 +1,160 @@
+{% extends 'navagent.html' %}
+
+{% block title %}Insurance CRM - Campaign List{% endblock %}
+
+{% block content %}
+
+<style>
+
+    .campaign-container{
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    .page-title{
+        font-weight: bold;
+        margin-bottom: 30px;
+        color: #212529;
+    }
+
+    .campaign-card{
+        border: none;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        transition: 0.3s;
+        height: 100%;
+    }
+
+    .campaign-card:hover{
+        transform: translateY(-5px);
+    }
+
+    .campaign-image{
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .campaign-details{
+        padding: 20px;
+    }
+
+    .campaign-title{
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #212529;
+    }
+
+    .campaign-info{
+        margin-bottom: 8px;
+        color: #555;
+        font-size: 15px;
+    }
+
+    .add-client-btn{
+        width: 100%;
+        border-radius: 8px;
+        padding: 10px;
+        font-weight: 600;
+    }
+
+    .empty-box{
+        background: #fff;
+        padding: 40px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+</style>
+
+<div class="container campaign-container">
+
+    <h2 class="page-title">
+        Assigned Campaigns
+    </h2>
+
+    <div class="row">
+
+        {% for campaign in campaigns %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card campaign-card">
+
+                {% if campaign.image %}
+
+                    <img 
+                        src="{{ campaign.image.url }}"
+                        class="card-img-top campaign-image"
+                        alt="Campaign Image"
+                    >
+
+                {% else %}
+
+                    <img 
+                        src="https://via.placeholder.com/400x220"
+                        class="card-img-top campaign-image"
+                        alt="No Image"
+                    >
+
+                {% endif %}
+
+                <div class="campaign-details">
+
+                    <h5 class="campaign-title">
+                        {{ campaign.name }}
+                    </h5>
+
+                    <p class="campaign-info">
+                        <strong>Place:</strong>
+                        {{ campaign.place }}
+                    </p>
+
+                    <p class="campaign-info">
+                        <strong>Date:</strong>
+                        {{ campaign.date }}
+                    </p>
+
+                    <p class="campaign-info">
+                        <strong>Time:</strong>
+                        {{ campaign.time }}
+                    </p>
+
+                    <a 
+                        href="{% url 'add_client' campaign.id %}"
+                        class="btn btn-dark add-client-btn mt-3"
+                    >
+                        Add Client
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+
+            <div class="empty-box">
+
+                <h4>No Campaigns Assigned</h4>
+
+                <p>
+                    No campaigns are currently assigned to you.
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,450 @@
+{% extends 'navadmin.html' %}
+
+{% block title %} Edit Agent {% endblock %}
+
+{% block content %}
+<style>
+    .page-title {
+        font-size: 34px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 35px;
+        text-align: center;
+    }
+
+    .message-wrapper {
+        position: sticky;
+        top: 90px;
+        z-index: 999;
+        margin-bottom: 20px;
+    }
+
+    .custom-alert {
+        max-width: 600px;
+        margin: 0 auto 15px auto;
+        border: none;
+        border-radius: 12px;
+        padding: 14px 18px;
+        text-align: center;
+        font-weight: 500;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        font-size: 15px;
+    }
+
+    .form-card {
+        background: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        padding: 30px;
+    }
+
+    .form-label {
+        font-size: 15px;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 8px;
+    }
+
+    .custom-input {
+        height: 48px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 15px;
+        color: #334155;
+        transition: 0.3s;
+        box-shadow: none;
+    }
+
+    .custom-input:focus {
+        border-color: #0f172a;
+        box-shadow: 0 0 0 0.15rem rgba(15,23,42,0.12);
+        outline: none;
+    }
+
+    .input-error {
+        border-color: #dc2626 !important;
+    }
+
+    .input-valid {
+        border-color: #16a34a !important;
+    }
+
+    .validation-error {
+        color: #dc2626;
+        font-size: 13px;
+        margin-top: 6px;
+        font-weight: 500;
+        display: none;
+    }
+
+    input[type="file"].custom-input {
+        height: auto;
+        min-height: 48px;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        overflow: hidden;
+        background: #ffffff;
+    }
+
+    input[type="file"].custom-input::-webkit-file-upload-button {
+        background: #0f172a;
+        color: #ffffff;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        margin-right: 12px;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .profile-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        background: #f8fafc;
+        margin-bottom: 15px;
+    }
+
+    .user-image {
+        width: 65px;
+        height: 65px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        border: 2px solid #ffffff;
+    }
+
+    .profile-text {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .profile-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #0f172a;
+    }
+
+    .profile-subtitle {
+        font-size: 13px;
+        color: #64748b;
+    }
+
+    .no-image {
+        color: #94a3b8;
+        font-size: 13px;
+    }
+
+    .action-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .save-btn {
+        background: #0f172a;
+        color: #ffffff;
+        border: 1px solid #0f172a;
+        border-radius: 12px;
+        padding: 12px 24px;
+        font-size: 15px;
+        font-weight: 600;
+        transition: 0.3s;
+        text-decoration: none;
+        flex: 1;
+        text-align: center;
+    }
+
+    .save-btn:hover {
+        background: #334155;
+        border-color: #334155;
+        color: #ffffff;
+    }
+
+    .cancel-btn {
+        border: 1px solid #dc2626;
+        color: #dc2626;
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 12px 24px;
+        font-size: 15px;
+        font-weight: 600;
+        transition: 0.3s;
+        text-decoration: none;
+        flex: 1;
+        text-align: center;
+    }
+
+    .cancel-btn:hover {
+        background: #dc2626;
+        color: #ffffff;
+    }
+
+    @media(max-width:768px) {
+        .page-title {
+            font-size: 28px;
+        }
+
+        .form-card {
+            padding: 22px;
+        }
+
+        .action-group {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .save-btn,
+        .cancel-btn {
+            width: 100%;
+        }
+
+        .profile-wrapper {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    @media(max-width:576px) {
+        .page-title {
+            font-size: 24px;
+        }
+
+        .custom-input {
+            font-size: 14px;
+        }
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    {% if messages %}
+        <div class="message-wrapper">
+            {% for msg in messages %}
+                <div class="alert {% if msg.tags == 'error' %}alert-danger{% elif msg.tags == 'success' %}alert-success{% else %}alert-info{% endif %} custom-alert">
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <h3 class="page-title">Edit Agent Details</h3>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="form-card">
+                <form method="POST" enctype="multipart/form-data" id="agentForm">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">First Name</label>
+                        <input type="text" name="first_name" class="form-control custom-input" value="{{ agent.first_name }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" name="last_name" class="form-control custom-input" value="{{ agent.last_name }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" id="username" name="username" class="form-control custom-input" value="{{ agent.username }}" data-current="{{ agent.username }}" required>
+                        <div class="validation-error" id="usernameError"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" id="email" name="email" class="form-control custom-input" value="{{ agent.email }}" data-current="{{ agent.email }}" required>
+                        <div class="validation-error" id="emailError"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Phone Number</label>
+                        <input type="text" id="phone_number" name="phone_number" class="form-control custom-input" value="{{ agent.Phone_no }}" data-current="{{ agent.Phone_no }}" maxlength="10" required>
+                        <div class="validation-error" id="phoneError"></div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Current Profile Image</label>
+                        <div class="profile-wrapper">
+                            {% if agent.image %}
+                                <img src="{{ agent.image.url }}" class="user-image" alt="{{ agent.first_name }}">
+                            {% else %}
+                                <span class="no-image">No Image Available</span>
+                            {% endif %}
+
+                            <div class="profile-text">
+                                <span class="profile-title">Current Profile Image</span>
+                                <span class="profile-subtitle">Upload a new image to replace existing profile photo</span>
+                            </div>
+                        </div>
+
+                        <label class="form-label">Profile Image</label>
+                        <input type="file" name="profile_image" class="form-control custom-input" accept="image/*">
+                    </div>
+
+                    <div class="action-group">
+                        <button type="submit" class="save-btn">Save Changes</button>
+                        <a href="{% url 'view_agents' %}" class="cancel-btn">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const form = document.getElementById('agentForm');
+    const usernameInput = document.getElementById('username');
+    const emailInput = document.getElementById('email');
+    const phoneInput = document.getElementById('phone_number');
+
+    const usernameError = document.getElementById('usernameError');
+    const emailError = document.getElementById('emailError');
+    const phoneError = document.getElementById('phoneError');
+
+    function showError(input, errorElement, message) {
+        input.classList.add('input-error');
+        input.classList.remove('input-valid');
+        errorElement.style.display = 'block';
+        errorElement.innerText = message;
+    }
+
+    function showValid(input, errorElement) {
+        input.classList.remove('input-error');
+        input.classList.add('input-valid');
+        errorElement.style.display = 'none';
+        errorElement.innerText = '';
+    }
+
+    function clearValidation(input, errorElement) {
+        input.classList.remove('input-error');
+        input.classList.remove('input-valid');
+        errorElement.style.display = 'none';
+        errorElement.innerText = '';
+    }
+
+    usernameInput.addEventListener('input', async function () {
+        const username = usernameInput.value.trim();
+        const currentUsername = usernameInput.dataset.current;
+        const usernamePattern = /^[a-zA-Z0-9._]+$/;
+
+        if (username === '') {
+            clearValidation(usernameInput, usernameError);
+            return;
+        }
+
+        if (username.length < 4) {
+            showError(usernameInput, usernameError, 'Username must contain at least 4 characters');
+            return;
+        }
+
+        if (!usernamePattern.test(username)) {
+            showError(usernameInput, usernameError, 'Only letters, numbers, underscore and dot allowed');
+            return;
+        }
+
+        if (username === currentUsername) {
+            showValid(usernameInput, usernameError);
+            return;
+        }
+
+        try {
+            const response = await fetch(`/check-username/?username=${username}`);
+            const data = await response.json();
+
+            if (data.exists) {
+                showError(usernameInput, usernameError, 'This username already exists');
+            } else {
+                showValid(usernameInput, usernameError);
+            }
+        } catch (error) {
+            console.log(error);
+        }
+    });
+
+    emailInput.addEventListener('input', async function () {
+        const email = emailInput.value.trim().toLowerCase();
+        const currentEmail = emailInput.dataset.current.toLowerCase();
+        const emailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+        if (email === '') {
+            clearValidation(emailInput, emailError);
+            return;
+        }
+
+        if (!emailPattern.test(email)) {
+            showError(emailInput, emailError, 'Enter a valid Gmail address');
+            return;
+        }
+
+        if (email === currentEmail) {
+            showValid(emailInput, emailError);
+            return;
+        }
+
+        try {
+            const response = await fetch(`/check-email/?email=${email}`);
+            const data = await response.json();
+
+            if (data.exists) {
+                showError(emailInput, emailError, 'This email is already registered');
+            } else {
+                showValid(emailInput, emailError);
+            }
+        } catch (error) {
+            console.log(error);
+        }
+    });
+
+    phoneInput.addEventListener('input', async function () {
+        phoneInput.value = phoneInput.value.replace(/\D/g, '');
+        const phone = phoneInput.value;
+        const currentPhone = phoneInput.dataset.current;
+        const phonePattern = /^\d{10}$/;
+
+        if (phone === '') {
+            clearValidation(phoneInput, phoneError);
+            return;
+        }
+
+        if (!phonePattern.test(phone)) {
+            showError(phoneInput, phoneError, 'Phone number must be exactly 10 digits');
+            return;
+        }
+
+        if (phone === currentPhone) {
+            showValid(phoneInput, phoneError);
+            return;
+        }
+
+        try {
+            const response = await fetch(`/check-phone/?phone=${phone}`);
+            const data = await response.json();
+
+            if (data.exists) {
+                showError(phoneInput, phoneError, 'Phone number already exists');
+            } else {
+                showValid(phoneInput, phoneError);
+            }
+        } catch (error) {
+            console.log(error);
+        }
+    });
+
+    form.addEventListener('submit', function (e) {
+        if (
+            usernameInput.classList.contains('input-error') ||
+            emailInput.classList.contains('input-error') ||
+            phoneInput.classList.contains('input-error')
+        ) {
+            e.preventDefault();
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,331 @@
+{% extends 'navadmin.html' %}
+
+{% block title %} Add Campaign {% endblock %}
+
+{% block content %}
+<style>
+    .page-title {
+        font-size: 34px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 35px;
+    }
+
+    .message-wrapper {
+        position: sticky;
+        top: 90px;
+        z-index: 999;
+        margin-bottom: 20px;
+    }
+
+    .custom-alert {
+        max-width: 650px;
+        margin: 0 auto 15px auto;
+        border: none;
+        border-radius: 12px;
+        padding: 14px 18px;
+        text-align: center;
+        font-weight: 500;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        font-size: 15px;
+    }
+
+    .form-card {
+        background: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        padding: 30px;
+    }
+
+    .form-label {
+        font-size: 15px;
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 8px;
+    }
+
+    .custom-input {
+        width: 100%;
+        height: 48px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 15px;
+        color: #334155;
+        transition: 0.3s;
+        box-shadow: none;
+        background: #ffffff;
+    }
+
+    .custom-input:focus {
+        border-color: #0f172a;
+        box-shadow: 0 0 0 0.15rem rgba(15,23,42,0.08);
+        outline: none;
+    }
+
+    .input-error {
+        border-color: #dc2626 !important;
+    }
+
+    .validation-error {
+        color: #dc2626;
+        font-size: 13px;
+        margin-top: 6px;
+        font-weight: 500;
+        display: none;
+    }
+
+    select.custom-input {
+        appearance: auto;
+        -webkit-appearance: auto;
+        -moz-appearance: auto;
+        padding-right: 12px;
+        cursor: pointer;
+    }
+
+    input[type="file"].custom-input {
+        height: auto;
+        min-height: 52px;
+        padding: 8px 12px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        overflow: hidden;
+    }
+
+    input[type="file"].custom-input::-webkit-file-upload-button {
+        background: #0f172a;
+        color: #ffffff;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 8px;
+        margin-right: 12px;
+        cursor: pointer;
+        font-weight: 500;
+    }
+
+    .action-group {
+        display: flex;
+        gap: 12px;
+        margin-top: 25px;
+    }
+
+    .save-btn {
+        background: #0f172a;
+        color: #ffffff;
+        border: 1px solid #0f172a;
+        border-radius: 12px;
+        padding: 12px 24px;
+        font-size: 15px;
+        font-weight: 600;
+        transition: 0.3s;
+        text-decoration: none;
+        flex: 1;
+        text-align: center;
+    }
+
+    .save-btn:hover {
+        background: #334155;
+        border-color: #334155;
+        color: #ffffff;
+    }
+
+    @media(max-width:768px){
+        .page-title {
+            font-size: 28px;
+        }
+
+        .form-card {
+            padding: 22px;
+        }
+
+        .action-group {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .save-btn {
+            width: 100%;
+        }
+    }
+
+    @media(max-width:576px){
+        .page-title {
+            font-size: 24px;
+        }
+
+        .custom-input {
+            font-size: 14px;
+        }
+    }
+</style>
+
+<div class="container mt-5 mb-5">
+    {% if messages %}
+        <div class="message-wrapper">
+            {% for msg in messages %}
+                <div class="alert {% if msg.tags == 'success' %}alert-success{% else %}alert-danger{% endif %} custom-alert">
+                    {{ msg }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <h3 class="text-center page-title">Create New Campaign</h3>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="form-card">
+                <form method="POST" enctype="multipart/form-data" id="campaignForm">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Campaign Name</label>
+                        <input type="text" id="campaignName" name="name" class="form-control custom-input" placeholder="e.g. Summer Health Drive" required>
+                        <div class="validation-error" id="campaignNameError"></div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Location / Place</label>
+                        <input type="text" name="place" class="form-control custom-input" placeholder="Place" required>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Date</label>
+                            <input type="date" id="campaignDate" name="date" class="form-control custom-input" required>
+                            <div class="validation-error" id="dateError"></div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Time</label>
+                            <input type="time" id="campaignTime" name="time" class="form-control custom-input" required>
+                            <div class="validation-error" id="timeError"></div>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Assign Agent</label>
+                        <select name="assigned_agents" class="form-control custom-input" required>
+                            <option value="" disabled selected>-- Select an Agent --</option>
+                            {% for agent in agents %}
+                                <option value="{{ agent.id }}">
+                                    {{ agent.first_name }} {{ agent.last_name }} ({{ agent.username }})
+                                </option>
+                            {% empty %}
+                                <option disabled>No active agents found matching criteria</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Campaign Banner Image</label>
+                        <input type="file" name="campaign_image" class="form-control custom-input" accept="image/*">
+                    </div>
+
+                    <div class="action-group">
+                        <button type="submit" class="save-btn">Create Campaign</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const campaignNameInput = document.getElementById('campaignName');
+    const campaignNameError = document.getElementById('campaignNameError');
+
+    const dateInput = document.getElementById('campaignDate');
+    const timeInput = document.getElementById('campaignTime');
+
+    const dateError = document.getElementById('dateError');
+    const timeError = document.getElementById('timeError');
+
+    function showError(input, errorElement, message) {
+        input.classList.add('input-error');
+        errorElement.style.display = 'block';
+        errorElement.innerText = message;
+    }
+
+    function clearError(input, errorElement) {
+        input.classList.remove('input-error');
+        errorElement.style.display = 'none';
+        errorElement.innerText = '';
+    }
+
+    campaignNameInput.addEventListener('input', async function () {
+        const campaignName = campaignNameInput.value.trim();
+
+        if (campaignName === '') {
+            clearError(campaignNameInput, campaignNameError);
+            return;
+        }
+
+        if (campaignName.length < 3) {
+            showError(campaignNameInput, campaignNameError, 'Campaign name must contain at least 3 characters');
+            return;
+        }
+
+        try {
+            const response = await fetch(`/check-campaign-name/?name=${encodeURIComponent(campaignName)}`);
+            const data = await response.json();
+
+            if (data.exists) {
+                showError(campaignNameInput, campaignNameError, 'Campaign name already exists');
+            } else {
+                clearError(campaignNameInput, campaignNameError);
+            }
+        } catch (error) {
+            console.log('Validation Error:', error);
+        }
+    });
+
+    function validateDateTime() {
+        const selectedDate = dateInput.value;
+        const selectedTime = timeInput.value;
+
+        if (!selectedDate) {
+            clearError(dateInput, dateError);
+            return;
+        }
+
+        const now = new Date();
+        const currentDate = now.toISOString().split('T')[0];
+
+        if (selectedDate < currentDate) {
+            showError(dateInput, dateError, 'Please select an upcoming date');
+            return;
+        } else {
+            clearError(dateInput, dateError);
+        }
+
+        if (selectedDate === currentDate && selectedTime) {
+            const currentHours = String(now.getHours()).padStart(2, '0');
+            const currentMinutes = String(now.getMinutes()).padStart(2, '0');
+            const currentTime = `${currentHours}:${currentMinutes}`;
+
+            if (selectedTime <= currentTime) {
+                showError(timeInput, timeError, 'Please select an upcoming time');
+            } else {
+                clearError(timeInput, timeError);
+            }
+        } else {
+            clearError(timeInput, timeError);
+        }
+    }
+
+    dateInput.addEventListener('input', validateDateTime);
+    timeInput.addEventListener('input', validateDateTime);
+
+    document.getElementById('campaignForm').addEventListener('submit', function (e) {
+        if (
+            campaignNameError.style.display === 'block' ||
+            dateError.style.display === 'block' ||
+            timeError.style.display === 'block'
+        ) {
+            e.preventDefault();
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,210 @@
+{% extends 'navagent.html' %}
+
+{% block title %}Client List{% endblock %}
+
+{% block content %}
+<style>
+    .client-container {
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    .page-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 30px;
+    }
+
+    .client-card {
+        border: none;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        transition: 0.3s;
+        height: 100%;
+        background: #ffffff;
+    }
+
+    .client-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .client-body {
+        padding: 25px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .client-name {
+        font-size: 22px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 15px;
+        word-break: break-word;
+    }
+
+    .client-detail {
+        margin-bottom: 10px;
+        color: #475569;
+        font-size: 14px;
+        word-break: break-word;
+    }
+
+    .client-detail strong {
+        color: #0f172a;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 12px;
+        margin-top: auto;
+        padding-top: 20px;
+    }
+
+    .btn-custom {
+        flex: 1;
+        border-radius: 10px;
+        padding: 12px;
+        font-weight: 600;
+        font-size: 14px;
+        text-align: center;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .btn-custom:hover {
+        text-decoration: none;
+    }
+
+    .btn-edit {
+        background: #0f172a;
+        color: #ffffff;
+    }
+
+    .btn-edit:hover {
+        background: #1e293b;
+        color: #ffffff;
+    }
+
+    .btn-delete {
+        background: #dc2626;
+        color: #ffffff;
+    }
+
+    .btn-delete:hover {
+        background: #b91c1c;
+        color: #ffffff;
+    }
+
+    .empty-box {
+        background: #ffffff;
+        padding: 50px 30px;
+        border-radius: 18px;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .custom-alert {
+        border-radius: 12px;
+    }
+
+    @media(max-width: 768px) {
+        .page-title {
+            font-size: 26px;
+            text-align: center;
+        }
+
+        .client-body {
+            padding: 20px;
+        }
+
+        .button-group {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-custom {
+            width: 100%;
+            display: block;
+        }
+    }
+</style>
+
+<div class="container client-container">
+    <h2 class="page-title">My Clients</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success custom-alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row">
+        {% for client in clients %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="client-card">
+                    <div class="client-body">
+                        <h4 class="client-name">{{ client.name }}</h4>
+
+                        <div class="client-detail">
+                            <strong>Email:</strong> {{ client.email }}
+                        </div>
+
+                        <div class="client-detail">
+                            <strong>Phone:</strong> {{ client.phone_no }}
+                        </div>
+
+                        <div class="client-detail">
+                            <strong>Aadhaar:</strong> {{ client.aadhaar }}
+                        </div>
+
+                        <div class="client-detail">
+                            <strong>PAN:</strong> {{ client.pan }}
+                        </div>
+
+                        <div class="client-detail">
+                            <strong>Income:</strong> ₹ {{ client.income }}
+                        </div>
+
+                        <div class="client-detail">
+                            <strong>Children:</strong> {{ client.childrens }}
+                        </div>
+
+                        <div class="client-detail">
+                            <strong>Job:</strong> {{ client.job }}
+                        </div>
+
+                        <div class="client-detail">
+                            <strong>Previous Insurance:</strong> {{ client.previous_insurance }}
+                        </div>
+
+                        <div class="client-detail">
+                            <strong>Campaign:</strong> {{ client.campaign.name }}
+                        </div>
+
+                        <div class="client-detail">
+                            <strong>Address:</strong> {{ client.address }}
+                        </div>
+
+                        <div class="button-group">
+                            <a href="{% url 'edit_client' client.id %}" class="btn-custom btn-edit">Edit</a>
+                            <a href="{% url 'delete_client' client.id %}" class="btn-custom btn-delete" onclick="return confirm('Are you sure want to delete this client?')">Delete</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12">
+                <div class="empty-box">
+                    <h4>No Clients Found</h4>
+                    <p class="text-muted mt-2">Clients added by you will appear here.</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

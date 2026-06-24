@@ -1,0 +1,158 @@
+{% extends 'navadmin.html' %}
+
+{% block title %}Admin Dashboard - Insurance CRM{% endblock %}
+
+{% block content %}
+
+<style>
+    .welcome-banner {
+        background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.12), transparent 50%),
+                    rgba(15, 23, 42, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        margin-bottom: 40px;
+        animation: fade-in-up 0.6s ease;
+    }
+
+    @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-title {
+        font-family: var(--font-heading);
+        font-size: 36px;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .welcome-title span {
+        color: var(--accent-indigo);
+    }
+
+    .welcome-text {
+        color: var(--text-secondary);
+        font-size: 16px;
+        line-height: 1.6;
+        max-width: 700px;
+    }
+
+    .grid-title {
+        font-family: var(--font-heading);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .grid-title::before {
+        content: "";
+        display: inline-block;
+        width: 4px;
+        height: 18px;
+        background: var(--accent-indigo);
+        border-radius: 2px;
+    }
+
+    .shortcut-card {
+        background: rgba(15, 23, 42, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .shortcut-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(99, 102, 241, 0.25);
+        background: rgba(15, 23, 42, 0.45);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .shortcut-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 10px;
+    }
+
+    .shortcut-desc {
+        font-size: 14px;
+        color: var(--text-secondary);
+        line-height: 1.5;
+        margin-bottom: 24px;
+    }
+
+    .shortcut-link {
+        color: var(--accent-teal) !important;
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: 0.2s;
+    }
+
+    .shortcut-link:hover {
+        color: #2dd4bf !important;
+        transform: translateX(3px);
+    }
+</style>
+
+<div class="welcome-banner">
+    <h2 class="welcome-title">Welcome Back, <span>Admin</span></h2>
+    <p class="welcome-text">
+        Access control panel settings to configure organizational operations, assign agents, audit campaign registries, and download comprehensive client lead reports.
+    </p>
+</div>
+
+<h3 class="grid-title">Quick Administrative Shortcuts</h3>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="shortcut-card">
+            <div>
+                <h4 class="shortcut-title">Manage Agents</h4>
+                <p class="shortcut-desc">Onboard and audit active agents. Generates credentials automatically via email dispatch.</p>
+            </div>
+            <a href="{% url 'view_agents' %}" class="shortcut-link">View Agent Directory <span>→</span></a>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="shortcut-card">
+            <div>
+                <h4 class="shortcut-title">Campaign Settings</h4>
+                <p class="shortcut-desc">Establish and monitor regional campaign drives. Appoint designated agents to log active client registrations.</p>
+            </div>
+            <a href="{% url 'view_campaigns' %}" class="shortcut-link">View Campaigns <span>→</span></a>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="shortcut-card">
+            <div>
+                <h4 class="shortcut-title">Lead Reporting</h4>
+                <p class="shortcut-desc">Access the central database of all potential client registrations across all active campaigns.</p>
+            </div>
+            <a href="{% url 'all_clients' %}" class="shortcut-link">Browse Client Records <span>→</span></a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

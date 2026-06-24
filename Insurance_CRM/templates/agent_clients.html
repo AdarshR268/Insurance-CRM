@@ -1,0 +1,145 @@
+{% extends 'navadmin.html' %}
+
+{% block title %}Agent Clients{% endblock %}
+
+{% block content %}
+
+<style>
+    .page-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 30px;
+    }
+
+    .table-wrapper {
+        background: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        overflow-x: auto;
+    }
+
+    .custom-table {
+        margin-bottom: 0;
+        min-width: 1200px;
+    }
+
+    .custom-table thead {
+        background: #0f172a;
+        color: #ffffff;
+    }
+
+    .custom-table thead th {
+        border: none;
+        padding: 16px;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .custom-table tbody td {
+        padding: 16px;
+        font-size: 14px;
+        color: #334155;
+        vertical-align: middle;
+        border-color: #e2e8f0;
+        white-space: nowrap;
+    }
+
+    .custom-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .badge-custom {
+        background: #0f172a;
+        color: #ffffff;
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .empty-box {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 60px 20px;
+        text-align: center;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+
+    .empty-title {
+        color: #64748b;
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+    @media(max-width:768px){
+        .page-title {
+            font-size: 26px;
+        }
+        .custom-table thead th,
+        .custom-table tbody td {
+            font-size: 13px;
+            padding: 12px;
+        }
+    }
+</style>
+
+<div class="container mt-5">
+
+    <h3 class="text-center page-title">
+        Clients Added By {{ agent.first_name }} {{ agent.last_name }}
+    </h3>
+
+    {% if clients %}
+        <div class="table-wrapper">
+            <table class="table custom-table text-center">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Client Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Aadhaar</th>
+                        <th>PAN</th>
+                        <th>Income</th>
+                        <th>Children</th>
+                        <th>Job</th>
+                        <th>Previous Insurance</th>
+                        <th>Campaign</th>
+                        <th>Created Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for client in clients %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ client.name }}</td>
+                        <td>{{ client.email }}</td>
+                        <td>{{ client.phone_no }}</td>
+                        <td>{{ client.aadhaar }}</td>
+                        <td>{{ client.pan }}</td>
+                        <td>₹ {{ client.income }}</td>
+                        <td>{{ client.childrens }}</td>
+                        <td>{{ client.job }}</td>
+                        <td>
+                            <span class="badge-custom">
+                                {{ client.previous_insurance }}
+                            </span>
+                        </td>
+                        <td>{{ client.campaign.name }}</td>
+                        <td>{{ client.created_at|date:"d M Y" }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-box">
+            <h5 class="empty-title">No clients added by this agent</h5>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

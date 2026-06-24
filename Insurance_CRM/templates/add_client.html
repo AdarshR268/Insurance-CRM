@@ -1,0 +1,393 @@
+{% extends 'navagent.html' %}
+
+{% block title %}Add Client{% endblock %}
+
+{% block content %}
+<style>
+    .client-container {
+        max-width: 850px;
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    .page-title {
+        font-size: 34px;
+        font-weight: 700;
+        color: #0f172a;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .campaign-name {
+        display: block;
+        font-size: 16px;
+        color: #64748b;
+        margin-top: 8px;
+        font-weight: 500;
+    }
+
+    .client-form {
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 18px;
+        box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #334155;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        height: 48px;
+        border-radius: 10px;
+        border: 1px solid #cbd5e1;
+        padding: 10px 14px;
+        box-shadow: none;
+        font-size: 15px;
+    }
+
+    textarea.form-control {
+        height: auto;
+        resize: none;
+    }
+
+    .form-control:focus {
+        border-color: #0f172a;
+        box-shadow: 0 0 0 0.15rem rgba(15,23,42,0.12);
+    }
+
+    select.form-control {
+        appearance: auto;
+        -webkit-appearance: menulist;
+        -moz-appearance: menulist;
+        background-color: #ffffff;
+        cursor: pointer;
+    }
+
+    .submit-btn {
+        width: 100%;
+        height: 52px;
+        border: none;
+        border-radius: 12px;
+        background: #0f172a;
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .submit-btn:hover {
+        background: #1e293b;
+    }
+
+    .message-wrapper {
+        position: sticky;
+        top: 90px;
+        z-index: 999;
+        margin-bottom: 20px;
+    }
+
+    .custom-alert {
+        max-width: 600px;
+        margin: 0 auto 15px auto;
+        border: none;
+        border-radius: 12px;
+        padding: 14px 18px;
+        text-align: center;
+        font-weight: 500;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .error-message {
+        color: #dc2626;
+        font-size: 13px;
+        margin-top: 5px;
+        font-weight: 500;
+        min-height: 18px;
+    }
+
+    .success-message {
+        color: #16a34a;
+        font-size: 13px;
+        margin-top: 5px;
+        font-weight: 500;
+        min-height: 18px;
+    }
+
+    .input-error {
+        border-color: #dc2626 !important;
+    }
+
+    .input-success {
+        border-color: #16a34a !important;
+    }
+
+    @media(max-width: 768px) {
+        .client-container {
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .client-form {
+            padding: 22px;
+        }
+
+        .page-title {
+            font-size: 28px;
+        }
+    }
+</style>
+
+<div class="container client-container">
+    {% if messages %}
+        <div class="message-wrapper">
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'error' %}alert-danger{% else %}alert-success{% endif %} custom-alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <h2 class="page-title">
+        Add Client
+        <span class="campaign-name">{{ campaign.name }}</span>
+    </h2>
+
+    <div class="client-form">
+        <form method="POST" id="clientForm">
+            {% csrf_token %}
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" name="name" class="form-control" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" id="email" class="form-control" required>
+                    <div id="emailMessage" class="error-message"></div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Phone Number</label>
+                    <input type="text" name="phone_no" id="phone" class="form-control" maxlength="10" required>
+                    <div id="phoneMessage" class="error-message"></div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Aadhaar Number</label>
+                    <input type="text" name="aadhaar" id="aadhaar" class="form-control" maxlength="12" required>
+                    <div id="aadhaarMessage" class="error-message"></div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">PAN Number</label>
+                    <input type="text" name="pan" id="pan" class="form-control" maxlength="10" required>
+                    <div id="panMessage" class="error-message"></div>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Income</label>
+                    <input type="number" name="income" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Childrens</label>
+                    <input type="number" name="childrens" class="form-control" required>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Job</label>
+                    <input type="text" name="job" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Previous Insurance</label>
+                <select name="previous_insurance" class="form-control" required>
+                    <option value="">Select Previous Insurance</option>
+                    <option value="YES">Yes</option>
+                    <option value="NO">No</option>
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Address</label>
+                <textarea name="address" rows="4" class="form-control" required></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                Add Client
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    const emailInput = document.getElementById('email');
+    const phoneInput = document.getElementById('phone');
+    const aadhaarInput = document.getElementById('aadhaar');
+    const panInput = document.getElementById('pan');
+
+    const emailMessage = document.getElementById('emailMessage');
+    const phoneMessage = document.getElementById('phoneMessage');
+    const aadhaarMessage = document.getElementById('aadhaarMessage');
+    const panMessage = document.getElementById('panMessage');
+
+    let emailValid = false;
+    let phoneValid = false;
+    let aadhaarValid = false;
+    let panValid = false;
+
+    function showError(input, messageElement, message) {
+        input.classList.add('input-error');
+        input.classList.remove('input-success');
+        messageElement.classList.remove('success-message');
+        messageElement.classList.add('error-message');
+        messageElement.innerText = message;
+    }
+
+    function showSuccess(input, messageElement, message) {
+        input.classList.remove('input-error');
+        input.classList.add('input-success');
+        messageElement.classList.remove('error-message');
+        messageElement.classList.add('success-message');
+        messageElement.innerText = message;
+    }
+
+    function clearMessage(input, messageElement) {
+        input.classList.remove('input-error');
+        input.classList.remove('input-success');
+        messageElement.innerText = '';
+    }
+
+    async function checkExisting(field, value) {
+        const response = await fetch("{% url 'check_client_exists' %}", {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}'
+            },
+            body: JSON.stringify({
+                field: field,
+                value: value
+            })
+        });
+        return await response.json();
+    }
+
+    emailInput.addEventListener('input', async function () {
+        const email = emailInput.value.trim();
+        const emailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+        emailValid = false;
+
+
+        if (email === '') {
+            clearMessage(emailInput, emailMessage);
+            return;
+        }
+
+        if (!emailPattern.test(email)) {
+            showError(emailInput, emailMessage, 'Enter a valid email address');
+            return;
+        }
+
+        const data = await checkExisting('email', email);
+        if (data.exists) {
+            showError(emailInput, emailMessage, 'Email already exists');
+        } else {
+            showSuccess(emailInput, emailMessage, 'Email available');
+            emailValid = true;
+        }
+    });
+
+    phoneInput.addEventListener('input', async function () {
+        phoneInput.value = phoneInput.value.replace(/\D/g, '');
+        const phone = phoneInput.value;
+        phoneValid = false;
+
+        if (phone === '') {
+            clearMessage(phoneInput, phoneMessage);
+            return;
+        }
+
+        if (phone.length !== 10) {
+            showError(phoneInput, phoneMessage, 'Phone number must be exactly 10 digits');
+            return;
+        }
+
+        const data = await checkExisting('phone_no', phone);
+        if (data.exists) {
+            showError(phoneInput, phoneMessage, 'Phone number already exists');
+        } else {
+            showSuccess(phoneInput, phoneMessage, 'Phone number available');
+            phoneValid = true;
+        }
+    });
+
+    aadhaarInput.addEventListener('input', async function () {
+        aadhaarInput.value = aadhaarInput.value.replace(/\D/g, '');
+        const aadhaar = aadhaarInput.value;
+        aadhaarValid = false;
+
+        if (aadhaar === '') {
+            clearMessage(aadhaarInput, aadhaarMessage);
+            return;
+        }
+
+        if (aadhaar.length !== 12) {
+            showError(aadhaarInput, aadhaarMessage, 'Aadhaar number must be 12 digits');
+            return;
+        }
+
+        const data = await checkExisting('aadhaar', aadhaar);
+        if (data.exists) {
+            showError(aadhaarInput, aadhaarMessage, 'Aadhaar already exists');
+        } else {
+            showSuccess(aadhaarInput, aadhaarMessage, 'Aadhaar available');
+            aadhaarValid = true;
+        }
+    });
+
+    panInput.addEventListener('input', async function () {
+        panInput.value = panInput.value.toUpperCase();
+        const pan = panInput.value.trim();
+        const panPattern = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/;
+        panValid = false;
+
+        if (pan === '') {
+            clearMessage(panInput, panMessage);
+            return;
+        }
+
+        if (!panPattern.test(pan)) {
+            showError(panInput, panMessage, 'Enter a valid PAN number');
+            return;
+        }
+
+        const data = await checkExisting('pan', pan);
+        if (data.exists) {
+            showError(panInput, panMessage, 'PAN number already exists');
+        } else {
+            showSuccess(panInput, panMessage, 'PAN number available');
+            panValid = true;
+        }
+    });
+
+    document.getElementById('clientForm').addEventListener('submit', function(e) {
+        if (!emailValid || !phoneValid || !aadhaarValid || !panValid) {
+            e.preventDefault();
+        }
+    });
+</script>
+{% endblock %}

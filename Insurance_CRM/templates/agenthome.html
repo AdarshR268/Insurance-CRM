@@ -1,0 +1,158 @@
+{% extends 'navagent.html' %}
+
+{% block title %}Agent Dashboard - Insurance CRM{% endblock %}
+
+{% block content %}
+
+<style>
+    .welcome-banner {
+        background: radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 50%),
+                    rgba(15, 23, 42, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        margin-bottom: 40px;
+        animation: fade-in-up 0.6s ease;
+    }
+
+    @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-title {
+        font-family: var(--font-heading);
+        font-size: 36px;
+        font-weight: 800;
+        color: var(--text-primary);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .welcome-title span {
+        color: var(--accent-teal);
+    }
+
+    .welcome-text {
+        color: var(--text-secondary);
+        font-size: 16px;
+        line-height: 1.6;
+        max-width: 700px;
+    }
+
+    .grid-title {
+        font-family: var(--font-heading);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 25px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .grid-title::before {
+        content: "";
+        display: inline-block;
+        width: 4px;
+        height: 18px;
+        background: var(--accent-teal);
+        border-radius: 2px;
+    }
+
+    .shortcut-card {
+        background: rgba(15, 23, 42, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: 16px;
+        padding: 28px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .shortcut-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(20, 184, 166, 0.25);
+        background: rgba(15, 23, 42, 0.45);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .shortcut-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 10px;
+    }
+
+    .shortcut-desc {
+        font-size: 14px;
+        color: var(--text-secondary);
+        line-height: 1.5;
+        margin-bottom: 24px;
+    }
+
+    .shortcut-link {
+        color: var(--accent-indigo) !important;
+        font-weight: 600;
+        font-size: 14px;
+        text-decoration: none !important;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: 0.2s;
+    }
+
+    .shortcut-link:hover {
+        color: #818cf8 !important;
+        transform: translateX(3px);
+    }
+</style>
+
+<div class="welcome-banner">
+    <h2 class="welcome-title">Welcome, <span>Agent</span></h2>
+    <p class="welcome-text">
+        Access your active campaign duties, log newly registered client portfolios, and manage your account settings from your customized agent workspace dashboard.
+    </p>
+</div>
+
+<h3 class="grid-title">Quick Action Shortcuts</h3>
+
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="shortcut-card">
+            <div>
+                <h4 class="shortcut-title">Active Campaigns</h4>
+                <p class="shortcut-desc">View marketing campaigns assigned to you and start registering client portfolios.</p>
+            </div>
+            <a href="{% url 'campaign_list' %}" class="shortcut-link">Check Campaigns <span>→</span></a>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="shortcut-card">
+            <div>
+                <h4 class="shortcut-title">Client Portfolio</h4>
+                <p class="shortcut-desc">Inspect, modify, or manage information for client profiles logged by you.</p>
+            </div>
+            <a href="{% url 'client_list' %}" class="shortcut-link">Inspect Client List <span>→</span></a>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="shortcut-card">
+            <div>
+                <h4 class="shortcut-title">Profile Configuration</h4>
+                <p class="shortcut-desc">Adjust your personal contact parameters, update avatar media, or reset your login credentials.</p>
+            </div>
+            <a href="{% url 'profile' %}" class="shortcut-link">Configure Account <span>→</span></a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,250 @@
+{% extends 'navadmin.html' %}
+
+{% block title %} View Agents {% endblock %}
+
+{% block content %}
+
+<style>
+    .page-title {
+        font-size: 34px;
+        font-weight: 700;
+        color: #0f172a;
+        margin-bottom: 35px;
+    }
+
+    .custom-alert {
+        border: none;
+        border-radius: 12px;
+        padding: 14px 18px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        font-size: 15px;
+    }
+
+    .table-wrapper {
+        background: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        width: 100%;
+    }
+
+    .custom-table {
+        margin-bottom: 0;
+        min-width: 900px;
+    }
+
+    .custom-table thead {
+        background: #0f172a;
+        color: #ffffff;
+    }
+
+    .custom-table thead th {
+        border: none;
+        padding: 18px 14px;
+        font-size: 15px;
+        font-weight: 600;
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    .custom-table tbody td {
+        padding: 18px 14px;
+        vertical-align: middle;
+        border-color: #e2e8f0;
+        font-size: 15px;
+        color: #334155;
+        white-space: nowrap;
+    }
+
+    .custom-table tbody tr {
+        transition: 0.3s;
+    }
+
+    .custom-table tbody tr:hover {
+        background: #f8fafc;
+    }
+
+    .user-image {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    .no-image {
+        color: #94a3b8;
+        font-size: 13px;
+    }
+
+    .user-link {
+        color: var(--text-primary);
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .user-link:hover {
+        color: #334155;
+        text-decoration: none;
+    }
+
+    .action-group {
+        display: flex;
+        gap: 8px;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .edit-btn {
+        border: 1px solid #0284c7;
+        color: #0284c7;
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 7px 16px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .edit-btn:hover {
+        background: #0284c7;
+        color: #ffffff;
+    }
+
+    .delete-btn {
+        border: 1px solid #dc2626;
+        color: #dc2626;
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 7px 16px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .delete-btn:hover {
+        background: #dc2626;
+        color: #ffffff;
+    }
+
+    .empty-box {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 60px 20px;
+        text-align: center;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    }
+
+    .empty-title {
+        color: #64748b;
+        font-size: 24px;
+        font-weight: 600;
+    }
+
+    @media(max-width:768px){
+        .page-title {
+            font-size: 28px;
+        }
+        .custom-table thead th,
+        .custom-table tbody td {
+            font-size: 14px;
+            padding: 12px 10px;
+        }
+        .action-group {
+            flex-direction: column;
+            gap: 5px;
+        }
+        .edit-btn, .delete-btn {
+            width: 100%;
+            display: block;
+            text-align: center;
+        }
+    }
+
+    @media(max-width:576px){
+        .page-title {
+            font-size: 24px;
+        }
+        .user-image {
+            width: 40px;
+            height: 40px;
+        }
+        .custom-table {
+            min-width: 850px;
+        }
+    }
+</style>
+
+<div class="container mt-5">
+
+    {% if messages %}
+        {% for msg in messages %}
+            <div class="alert alert-success text-center custom-alert">
+                {{ msg }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <h3 class="text-center page-title">Agent Details</h3>
+
+    {% if agents %}
+        <div class="table-wrapper">
+            <table class="table custom-table text-center">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Image</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in agents %}
+                        <tr>
+                            <td>
+                                <span class="user-link">
+                                    {{ u.first_name }} {{ u.last_name }}
+                                </span>
+                            </td>
+                            <td>{{ u.email }}</td>
+                            <td>{{ u.Phone_no }}</td>
+                            <td>
+                                {% if u.image %}
+                                    <img src="{{ u.image.url }}" class="user-image" alt="{{ u.first_name }}">
+                                {% else %}
+                                    <span class="no-image">No Image</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="action-group">
+                                    <a href="{% url 'edit_agent' u.id %}" class="edit-btn">Edit</a>
+
+                                    <form action="{% url 'delete_agent' u.id %}" method="POST" class="m-0">
+                                        {% csrf_token %}
+                                        <button type="submit" class="delete-btn" onclick="return confirm('Are you sure you want to delete this agent?');">
+                                            Delete
+                                        </button>
+                                    </form>
+
+                                    <a href="{% url 'agent_clients' u.id %}" class="edit-btn">View Clients</a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-box">
+            <h5 class="empty-title">No agents available</h5>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

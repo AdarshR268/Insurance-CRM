@@ -1,0 +1,31 @@
+# Virtual Environment
+env/
+venv/
+ENV/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment Variables (Secrets)
+.env
+.env.*
+!.env.example
+
+# Media Uploads (User uploaded banners, profile pictures)
+Insurance_CRM/media/
+media/
+
+# Database files (if SQLite is used)
+*.sqlite3
+
+# IDE / Project Settings
+.vscode/
+.idea/
+.gemini/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
