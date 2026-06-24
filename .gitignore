@@ -12,11 +12,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
-
-# Media Uploads (User uploaded banners, profile pictures)
-Insurance_CRM/media/
-media/
-
 # Database files (if SQLite is used)
 *.sqlite3
 
